@@ -3,33 +3,46 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Junelle Nuno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
-<body>
+<body class="home-page">
   <header>
-    <ul>
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="pages/projects.html">Projects / Work</a></li>
-      <li><a href="pages/about.html">About / Contact</a></li>
-    </ul>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="assets/pages/projects.html">Projects</a></li>
+        <li><a href="assets/pages/about.html">About</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main>
-    <section aria-labelledby="intro-heading">
-      <h1 id="intro-heading">Hello, I'm Junelle.</h1>
-      <p>A short intro</p>
-      <figure>
-        <img src="https://placehold.co/640x420" alt="Placeholder for a portrait or featured work" width="300"
-          height="420">
+  <main class="container" id="main-content">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="hero-copy">
+        <h1 id="intro-heading">Hello, I’m Junelle.</h1>
+        <p class="lede">Welcome to my DEV.140 portfolio. This is where I share what I’m learning about web design and
+          development.</p>
+        <a class="button" href="assets/pages/projects.html#projects-heading">Explore my projects</a>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/images/female%20programmer-2.png"
+          alt="A programmer wearing headphones works at a desk with two monitors." width="1200" height="600">
       </figure>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Junelle Nuno</p>
-    <a href="pages/about.html">Get in touch</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Junelle Nuno</p>
+      <a href="assets/pages/about.html#contact-heading">Get in touch</a>
+    </div>
   </footer>
 </body>
 

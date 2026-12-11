@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About / Contact | Junelle Nuno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/contact.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <header>
+      <h1>About me / Contact</h1>
+      <p>A little about my background, interests, and what I care about.</p>
+    </header>
+
+    <section aria-labelledby="story-heading">
+      <h2 id="story-heading">My story</h2>
+      <h3>What I do</h3>
+      <p>Short bio and information about my portfolio for DEV.140.</p>
+      <h3>Outside of work</h3>
+      <p>Hobbies and other interests.</p>
+    </section>
+
+    <section class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>All fields are required. This demo checks your entries in the browser without sending a message.</p>
+
+      <form id="contact-form" method="post">
+        <fieldset>
+          <legend>Your contact details</legend>
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-tel">Contact Number</label>
+            <input id="contact-tel" name="tel" type="tel" autocomplete="tel" required>
+            <p class="field-error" id="tel-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+          <p class="field-error" id="message-error" hidden></p>
+        </div>
+
+        <button class="button" type="submit" disabled>Check message</button>
+        <noscript>
+          <p>Enable JavaScript to check your message.</p>
+        </noscript>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card repo-card" aria-labelledby="repo-heading">
+      <h2 id="repo-heading">Portfolio repository</h2>
+      <p>Load the latest public repository details from GitHub.</p>
+      <button class="button" id="load-repo" type="button" disabled>Load repository details</button>
+      <p id="repo-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Junelle Nuno</p>
+  </footer>
+</body>
+
+</html>
