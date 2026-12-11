@@ -358,7 +358,7 @@ body>footer {
   }
 }
 
-@media (min-width: 68rem) {
+@media (min-width: 68rem+) {
   main {
     padding-block: var(--space-6);
   }
@@ -370,5 +370,163 @@ body>footer {
   main>header,
   .hero-copy {
     padding: var(--space-6);
+  }
+}
+
+/* Mobile: 320px and up (also works below 320px). */
+main,
+.hero,
+.about-page main,
+.projects-page main>section {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+main>*,
+.field,
+nav li {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+nav ul {
+  flex-direction: column;
+}
+
+.footer-inner,
+body>footer {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#contact-form {
+  max-width: none;
+}
+
+#contact-form .button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Tablet: 768px through 1199px. */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  nav li {
+    flex: 1;
+    text-align: center;
+  }
+
+  main {
+    gap: 24px;
+    padding-block: 32px;
+  }
+
+  .hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-art img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-page main,
+  .projects-page main>section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page main>header,
+  .about-page .repo-card,
+  .projects-page main>section>h2 {
+    grid-column: 1 / -1;
+  }
+
+  main>header,
+  .hero-copy {
+    padding: 32px;
+  }
+
+  .footer-inner,
+  body>footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #contact-form .button {
+    width: auto;
+  }
+}
+
+/* Desktop: 1200px and up. */
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 32px;
+  }
+
+  nav ul {
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  nav li {
+    flex: 0 1 auto;
+  }
+
+  main {
+    gap: 32px;
+    padding-block: 48px;
+  }
+
+  .hero {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-copy {
+    grid-column: span 1;
+  }
+
+  .hero-art {
+    grid-column: span 2;
+  }
+
+  .about-page main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .about-page .repo-card {
+    grid-column: auto;
+  }
+
+  .projects-page main>section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  main>header {
+    padding: 48px;
+  }
+
+  .hero-copy {
+    padding: 32px;
+  }
+
+  #contact-form fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #contact-form fieldset .field:last-child {
+    grid-column: 1 / -1;
   }
 }
