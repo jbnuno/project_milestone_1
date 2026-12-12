@@ -30,12 +30,12 @@ function getValidationMessage(field) {
         return requiredMessages[field.name];
     }
 
-    if (field.type === "email" && field.validity.typeMismatch) {
-        return "Enter an email address in the format name@example.com.";
+    if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+        return "Enter an email address in the format name@email.com.";
     }
 
-    if (field.type === "tel" && !/[0-9]/.test(field.value)) {
-        return "Enter a phone number that includes digits.";
+    if (field.type === "tel" && !/^\d+$/.test(field.value)) {
+        return "Enter a contact number using digits only.";
     }
 
     return "";
@@ -96,7 +96,7 @@ form.addEventListener("submit", (event) => {
         for (const field of fields) {
             showFieldError(field, "");
         }
-        formStatus.textContent = "Thank you! Your information was validated and saved privately in this browser.";
+        formStatus.textContent = "Thank you! Message sent.";
         submitButton.focus();
     } else {
         formStatus.textContent = "Check the marked fields and try again.";
