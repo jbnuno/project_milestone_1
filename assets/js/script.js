@@ -1,6 +1,9 @@
 const form = document.querySelector("#contact-form");
 const submitButton = form.querySelector('button[type="submit"]');
 const formStatus = document.querySelector("#form-status");
+const storageKey = "contact-form-draft";
+const submittedDataKey = "contact-form-submissions";
+
 const requiredMessages = {
     name: "Enter your name.",
     tel: "Enter your contact number.",
@@ -8,6 +11,19 @@ const requiredMessages = {
     message: "Enter a message.",
 };
 const fields = Object.keys(requiredMessages).map((name) => form.elements.namedItem(name));
+
+try {
+    const savedDraft = JSON.parse(localStorage.getItem(storageKey));
+    if (savedDraft) {
+        for (const field of fields) {
+            if (typeof savedDraft[field.name] === "string") {
+                field.value = savedDraft[field.name];
+            }
+        }
+    }
+} catch {
+    localStorage.removeItem(storageKey);
+}
 
 function getValidationMessage(field) {
     if (!field.value.trim()) {
@@ -28,7 +44,6 @@ function getValidationMessage(field) {
 function showFieldError(field, message) {
     const error = document.getElementById(`${field.name}-error`);
     error.textContent = message;
-    error.hidden = !message;
 
     if (message) {
         field.setAttribute("aria-invalid", "true");
@@ -52,9 +67,37 @@ form.addEventListener("submit", (event) => {
     }
 
     if (!firstInvalid) {
-        formStatus.textContent = "Your entries passed validation. No message was sent.";
-    } else if (firstInvalid === document.activeElement) {
-        formStatus.textContent = getValidationMessage(firstInvalid);
+        const submission = Object.fromEntries(
+            fields.map((field) => [field.name, field.value])
+        );
+        submission.submittedAt = new Date().toISOString();
+
+        try {
+            const savedSubmissions = JSON.parse(
+                localStorage.getItem(submittedDataKey)
+            );
+            const submissions = Array.isArray(savedSubmissions)
+                ? savedSubmissions
+                : [];
+            submissions.push(submission);
+            localStorage.setItem(
+                submittedDataKey,
+                JSON.stringify(submissions)
+            );
+        } catch {
+            localStorage.setItem(
+                submittedDataKey,
+                JSON.stringify([submission])
+            );
+        }
+
+        form.reset();
+        localStorage.removeItem(storageKey);
+        for (const field of fields) {
+            showFieldError(field, "");
+        }
+        formStatus.textContent = "Thank you! Your information was validated and saved privately in this browser.";
+        submitButton.focus();
     } else {
         formStatus.textContent = "Check the marked fields and try again.";
         firstInvalid.focus();
@@ -63,39 +106,16 @@ form.addEventListener("submit", (event) => {
 
 form.addEventListener("input", (event) => {
     if (fields.includes(event.target)) {
-        showFieldError(event.target, "");
+        const message = getValidationMessage(event.target);
+        showFieldError(event.target, message);
         formStatus.textContent = "";
+
+        const draft = Object.fromEntries(
+            fields.map((field) => [field.name, field.value])
+        );
+        localStorage.setItem(storageKey, JSON.stringify(draft));
     }
 });
 
 form.noValidate = true;
 submitButton.disabled = false;
-
-const loadRepoButton = document.querySelector("#load-repo");
-const repoStatus = document.querySelector("#repo-status");
-const repoApiUrl = "https://api.github.com/repos/jbnuno/project_milestone_1";
-const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
-
-loadRepoButton.addEventListener("click", async () => {
-    loadRepoButton.disabled = true;
-    repoStatus.removeAttribute("data-error");
-    repoStatus.textContent = "Loading repository details…";
-
-    try {
-        const response = await fetch(repoApiUrl);
-        if (!response.ok) {
-            throw new Error(`GitHub API returned HTTP ${response.status}`);
-        }
-
-        const repo = await response.json();
-        const lastPush = dateFormat.format(new Date(repo.pushed_at));
-        repoStatus.textContent = `${repo.full_name}. Primary language: ${repo.language ?? "Unavailable"}. Last push: ${lastPush}.`;
-    } catch {
-        repoStatus.setAttribute("data-error", "");
-        repoStatus.textContent = "Repository details are unavailable right now. Try again in a moment.";
-    } finally {
-        loadRepoButton.disabled = false;
-    }
-});
-
-loadRepoButton.disabled = false;
