@@ -10,6 +10,7 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/projects.js" defer></script>
 </head>
 
 <body class="projects-page">
@@ -26,15 +27,38 @@
   <main>
     <header>
       <h1>Projects / Work</h1>
-      <p>A collection of projects, experiments, and my professional highlights.</p>
+      <p>A collection of projects and works.</p>
+      <button class="button" id="project-details-toggle" type="button" aria-controls="project-list"
+        aria-expanded="true">Hide project details</button>
     </header>
 
-    <section aria-labelledby="projects-heading">
+    <section id="project-list" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Selected projects</h2>
       <article>
-        <h3>Project one</h3>
-        <p>What the project is, my role, and the result.</p>
-        <p>Project details coming soon.</p>
+        <h3>API Fetch: Pokemon Card</h3>
+        <p>This project demonstrates my ability to fetch() call to a free public API that displays live data on my page.
+        </p>
+        <button class="button" id="fetch-pokemon" type="button">Fetch a Pokemon</button>
+        <p id="pokemon-status" role="status" aria-live="polite">Press the button to discover a Pokemon.</p>
+        <div class="pokemon-details" id="pokemon-details" role="group" aria-label="Fetched Pokemon card" hidden>
+          <div class="pokemon-card__header">
+            <div>
+              <p class="pokemon-card__eyebrow">No. <span id="pokemon-number"></span></p>
+              <h4 class="pokemon-card__name" id="pokemon-name"></h4>
+              <p class="pokemon-card__type" id="pokemon-types"></p>
+            </div>
+            <p class="pokemon-card__hp">HP <strong id="pokemon-hp"></strong></p>
+          </div>
+          <div class="pokemon-card__artwork">
+            <img id="pokemon-image" alt="">
+          </div>
+          <div class="pokemon-card__stats" aria-label="Base stats">
+            <div><span>Attack</span><strong id="pokemon-attack"></strong></div>
+            <div><span>Defense</span><strong id="pokemon-defense"></strong></div>
+            <div><span>Speed</span><strong id="pokemon-speed"></strong></div>
+          </div>
+          <p class="pokemon-card__measurements" id="pokemon-measurements"></p>
+        </div>
       </article>
       <article>
         <h3>Project two</h3>
