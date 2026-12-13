@@ -444,10 +444,6 @@ body>footer {
   .footer-inner: Container for footer content, uses flexbox for horizontal layout and spacing.
   Adjusts layout responsively for different screen sizes in media queries below.
 */
-/* 
-  .footer-inner: Container for footer content, uses flexbox for horizontal layout and spacing.
-  Adjusts layout responsively for different screen sizes in media queries below.
-*/
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
