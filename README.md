@@ -1,7 +1,8 @@
 <br><br> __Project Milestone 3:__
 1. Accessibility:
     -fixed heading errors an all pages, previously I had skipped headings from h1 to h3 instead of h1,h2,h3
-    -fixed contrast so text wasnt hard to see anymore
+
+   -fixed contrast so text wasnt hard to see anymore
 
 2.Visual Design:
     -Used Proximity on About/Contact Page to clearly and evenly separate each section 
