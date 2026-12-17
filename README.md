@@ -6,6 +6,7 @@
 
 2.Visual Design:
     -Used Proximity on About/Contact Page to clearly and evenly separate each section 
+    
     -Used similiarity to establish consistency throughout pages with color and styles
 
 
