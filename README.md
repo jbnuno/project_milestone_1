@@ -15,7 +15,4 @@
   <br>  -Used Proximity on About/Contact Page to clearly and evenly separate each section 
    <br> -Used similiarity to establish consistency throughout pages with color and styles
 <br><br>3.Accessible Form added with proper form validatiom
-<br><br> __Project Milestone 4:__<br>1.DOM interaction using querySelector + addEventListener
-<br><br> 2.Form Validation:<br>js form validation prevents submission if fields are empty and clears error when user corrects field
-<br><br>3.API fetch:<br>a fetch() call to free public API on projects page with all interactions keyboard acccessible
 
